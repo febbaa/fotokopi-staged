@@ -122,6 +122,9 @@ class StockTest extends TestCase
         $movements = StockMovement::count();
         $this->seed(DatabaseSeeder::class);
         $this->assertGreaterThan(0, $orders);
+        $this->assertSame(today()->subDays(2)->toDateString(), Order::min('created_at') ? substr(Order::min('created_at'), 0, 10) : null);
+        $this->assertSame(today()->toDateString(), substr(Order::max('created_at'), 0, 10));
+        $this->assertStringStartsWith('OR-'.today()->format('Ymd').'-0001', Order::whereDate('created_at', today())->orderBy('id')->value('nomor'));
         $this->assertSame($orders, Order::count());
         $this->assertSame($movements, StockMovement::count());
 

@@ -28,6 +28,7 @@ class OrderSeeder extends Seeder
 
         $admin = User::where('email', 'admin@fotokopi.test')->firstOrFail();
         $staff = User::where('email', 'staff@fotokopi.test')->firstOrFail();
+        $hariIni = Carbon::today(); // sebelum setTestNow, kalau tidak today() ikut bergeser
         $service = fn (string $kode) => Service::where('kode', $kode)->firstOrFail()->id;
 
         // [hari lalu, jam, pembuat, pelanggan, metode, status, diskon %, [[kode, qty, spesifikasi]]]
@@ -42,7 +43,7 @@ class OrderSeeder extends Seeder
         ];
 
         foreach ($contoh as $n => [$hariLalu, $jam, $pembuat, $pelanggan, $metode, $status, $persen, $baris]) {
-            Carbon::setTestNow(Carbon::today()->subDays($hariLalu)->setTimeFromTimeString($jam));
+            Carbon::setTestNow($hariIni->copy()->subDays($hariLalu)->setTimeFromTimeString($jam));
 
             $order = app(CreateOrder::class)->execute($pembuat, [
                 'nama_pelanggan' => $pelanggan,

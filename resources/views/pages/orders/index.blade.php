@@ -104,7 +104,7 @@ new #[Layout('layouts::app')] #[Title('Order')] class extends Component
             <tbody>
             @forelse ($this->orders as $o)
                 <tr wire:key="o{{ $o->id }}" class="border-b border-line/60">
-                    <td class="p-3 font-medium"><a href="{{ route('orders.show', $o) }}" class="text-brand underline">{{ $o->nomor }}</a></td>
+                    <td class="p-3 font-medium whitespace-nowrap"><a href="{{ route('orders.show', $o) }}" class="text-brand underline">{{ $o->nomor }}</a></td>
                     <td class="p-3 whitespace-nowrap">{{ $o->created_at->format('d/m/Y H:i') }}</td>
                     <td class="p-3">{{ $o->nama_pelanggan ?? '-' }}</td>
                     <td class="p-3 text-right"><x-rupiah :value="$o->total" /></td>
