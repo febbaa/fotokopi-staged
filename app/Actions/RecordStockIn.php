@@ -11,7 +11,8 @@ use Illuminate\Validation\ValidationException;
 
 class RecordStockIn
 {
-    /** Satu-satunya jalur stok masuk: ubah saldo dan tulis ledger dalam satu transaksi. */
+    public function __construct(private MoveStock $moveStock) {}
+
     public function execute(Item $item, int $qty, ?string $catatan, User $user): StockMovement
     {
         if ($qty < 1) {
@@ -19,15 +20,9 @@ class RecordStockIn
         }
 
         return DB::transaction(function () use ($item, $qty, $catatan, $user) {
-            Item::whereKey($item->id)->lockForUpdate()->firstOrFail()->increment('stok_saat_ini', $qty);
+            $locked = Item::whereKey($item->id)->lockForUpdate()->firstOrFail();
 
-            return StockMovement::create([
-                'item_id' => $item->id,
-                'tipe' => StockMovementType::Masuk,
-                'qty' => $qty,
-                'catatan' => $catatan,
-                'user_id' => $user->id,
-            ]);
+            return $this->moveStock->execute($locked, StockMovementType::Masuk, $qty, $user, $catatan);
         });
     }
 }

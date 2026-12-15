@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['item_id', 'tipe', 'qty', 'catatan', 'user_id'])]
+#[Fillable(['item_id', 'tipe', 'qty', 'order_id', 'catatan', 'user_id'])]
 class StockMovement extends Model
 {
     public const UPDATED_AT = null;
