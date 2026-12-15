@@ -49,7 +49,7 @@ new #[Layout('layouts::app')] #[Title('Laporan per layanan')] class extends Comp
             </tbody>
             @if ($rows->isNotEmpty())
                 <tfoot><tr class="font-bold">
-                    <td class="p-3" colspan="2">Total</td>
+                    <td colspan="2">Total</td>
                     <td class="num">{{ number_format($rows->sum('qty'), 0, ',', '.') }}</td>
                     <td></td>
                     <td class="num"><x-rupiah :value="$rows->sum('nilai')" /></td>
