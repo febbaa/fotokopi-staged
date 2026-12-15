@@ -4,8 +4,10 @@
         : 0;
     $nav = [
         ['Beranda', 'home', null, 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+        ['Dashboard', 'dashboard', 'view-reports', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
         ['Order', 'orders.index', 'manage-orders', 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8'],
         ['Stok', 'stok.index', 'view-stock', 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],
+        ['Laporan', 'laporan.index', 'view-reports', 'M3 3v18h18M7 15l4-4 3 3 5-6'],
         ['Master Data', 'master.index', 'manage-master', 'M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'],
     ];
 @endphp
@@ -18,7 +20,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-wrap bg-canvas font-sans text-ink antialiased">
+<body class="flex min-h-screen flex-wrap bg-canvas font-sans text-ink antialiased print:bg-white">
     <nav aria-label="Menu utama" class="flex w-full flex-none flex-col gap-1.5 print:hidden border-r border-line bg-white p-4 md:w-58">
         <div class="flex items-center gap-2.5 px-1.5 pb-5">
             <div class="flex size-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white">OM</div>

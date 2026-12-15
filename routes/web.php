@@ -17,6 +17,16 @@ Route::post('/keluar', function (Request $request) {
 Route::middleware('auth')->group(function () {
     Route::livewire('/', 'pages::beranda')->name('home');
 
+    Route::middleware('can:view-reports')->group(function () {
+        Route::livewire('/dashboard', 'pages::dashboard')->name('dashboard');
+        Route::prefix('laporan')->name('laporan.')->group(function () {
+            Route::redirect('/', '/laporan/penjualan')->name('index');
+            Route::livewire('/penjualan', 'pages::laporan.penjualan')->name('penjualan');
+            Route::livewire('/layanan', 'pages::laporan.layanan')->name('layanan');
+            Route::livewire('/stok', 'pages::laporan.stok')->name('stok');
+        });
+    });
+
     Route::middleware('can:manage-orders')->prefix('order')->name('orders.')->group(function () {
         Route::livewire('/', 'pages::orders.index')->name('index');
         Route::livewire('/baru', 'pages::orders.create')->name('create');
