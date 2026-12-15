@@ -7,8 +7,8 @@ Aplikasi dikerjakan dalam 7 tahap. Tiap tahap punya commit sendiri, diakhiri tag
 | 1. Fondasi | Setup Laravel dan Livewire, user dan 3 peran (owner, admin, staff), Gate hak akses, login, layout sidebar, seeder 3 akun | `tahap-1` | Selesai |
 | 2. Master data | Kategori, layanan, bahan, pemetaan layanan ke bahan, pengguna. Dinonaktifkan, tidak dihapus | `tahap-2` | Selesai |
 | 3. Stok | Stok masuk, ledger `stock_movements`, status dan alert stok menipis, stok awal di seeder | `tahap-3` | Selesai |
-| 4. Order | Form order, potong stok dalam satu transaksi, tolak jika stok kurang, nomor `OR-YYYYMMDD-0001`, status maju, batal dengan alasan, daftar order, order contoh | `tahap-4` | Berikutnya |
-| 5. Opname | Stok opname dan mutasi selisih | `tahap-5` | Belum |
+| 4. Order | Form order, potong stok dalam satu transaksi, tolak jika stok kurang, nomor `OR-YYYYMMDD-0001`, status maju, batal dengan alasan, daftar order, order contoh | `tahap-4` | Selesai |
+| 5. Opname | Stok opname dan mutasi selisih | `tahap-5` | Berikutnya |
 | 6. Dashboard dan laporan | Dashboard dan tiga laporan, label "Nilai order" | `tahap-6` | Belum |
 | 7. Pengujian dan finalisasi | Test lintas fitur (matriks hak akses, konkurensi, query count), seeder final, README | `tahap-7` | Belum |
 
