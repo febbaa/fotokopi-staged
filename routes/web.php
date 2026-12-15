@@ -16,4 +16,12 @@ Route::post('/keluar', function (Request $request) {
 
 Route::middleware('auth')->group(function () {
     Route::livewire('/', 'pages::beranda')->name('home');
+
+    Route::middleware('can:manage-master')->prefix('master')->name('master.')->group(function () {
+        Route::redirect('/', '/master/layanan')->name('index');
+        Route::livewire('/layanan', 'pages::master.services')->name('services');
+        Route::livewire('/kategori', 'pages::master.categories')->name('categories');
+        Route::livewire('/bahan', 'pages::master.items')->name('items');
+        Route::livewire('/pengguna', 'pages::master.users')->middleware('can:manage-users')->name('users');
+    });
 });

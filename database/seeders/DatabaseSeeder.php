@@ -9,6 +9,6 @@ class DatabaseSeeder extends Seeder
     /** Semua data demo. Tiap seeder juga bisa dijalankan sendiri. */
     public function run(): void
     {
-        $this->call([UserSeeder::class]);
+        $this->call([UserSeeder::class, MasterDataSeeder::class]);
     }
 }

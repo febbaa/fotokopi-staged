@@ -1,6 +1,7 @@
 @php
     $nav = [
         ['Beranda', 'home', null, 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+        ['Master Data', 'master.index', 'manage-master', 'M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'],
     ];
 @endphp
 <!DOCTYPE html>
