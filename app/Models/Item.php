@@ -5,8 +5,9 @@ namespace App\Models;
 use App\Enums\StockStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-// stok_saat_ini sengaja tidak fillable: hanya diubah action mutasi stok (tahap 3).
+// stok_saat_ini sengaja tidak fillable: hanya diubah action mutasi stok (RecordStockIn).
 #[Fillable(['nama', 'satuan', 'stok_minimum', 'aktif'])]
 class Item extends Model
 {
@@ -17,6 +18,11 @@ class Item extends Model
             'stok_saat_ini' => 'integer',
             'aktif' => 'boolean',
         ];
+    }
+
+    public function movements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
     }
 
     public function status(): StockStatus
