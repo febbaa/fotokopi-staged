@@ -154,3 +154,14 @@
     .table td.act { white-space: nowrap; text-align: right; }
     .table td.act > * + * { margin-left: 0.5rem; }
 }
+
+@layer components {
+}
+
+@layer components {
+    .panel { padding: 1.25rem; }
+    .panel.overflow-x-auto { padding: 0; }
+    .panel.overflow-x-auto > h2 { margin: 0; padding: 1rem 1rem 0.25rem; font-size: 0.9375rem; font-weight: 700; }
+    .panel.overflow-x-auto > p { margin: 0; padding: 0 1rem 0.5rem; }
+    .panel.overflow-x-auto > nav { padding: 0.75rem 1rem; }
+}
