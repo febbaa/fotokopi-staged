@@ -138,3 +138,19 @@
     .flash-warn { color: var(--color-warn); background: var(--color-warn-soft); border-color: #e0b800; }
     .flash-danger { color: var(--color-danger); background: var(--color-danger-soft); border-color: #e3b3ae; }
 }
+
+@layer components {
+    .tabs { display: inline-flex; gap: 0.25rem; padding: 0.25rem; background: #e3e3de; border-radius: 0.625rem; }
+    .tab {
+        display: inline-flex; min-height: 2.5rem; align-items: center; padding: 0 1rem; border-radius: 0.5rem;
+        font-size: 0.9375rem; font-weight: 600; color: var(--color-muted);
+        transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .tab:hover { color: var(--color-ink); background: rgb(255 255 255 / 0.55); }
+    .tab[aria-current='page'] { background: #fff; color: var(--color-ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+}
+
+@layer components {
+    .table td.act { white-space: nowrap; text-align: right; }
+    .table td.act > * + * { margin-left: 0.5rem; }
+}

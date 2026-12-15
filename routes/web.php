@@ -17,4 +17,12 @@ Route::post('/keluar', function (Request $request) {
 Route::middleware('auth')->group(function () {
     // Tidak ada halaman beranda: pemilik dan admin ke dashboard, staff ke daftar order.
     Route::get('/', fn () => redirect()->route(auth()->user()->can('view-reports') ? 'dashboard' : 'orders.index'))->name('home');
+
+    Route::middleware('can:manage-master')->prefix('master')->name('master.')->group(function () {
+        Route::redirect('/', '/master/layanan')->name('index');
+        Route::livewire('/layanan', 'pages::master.services')->name('services');
+        Route::livewire('/kategori', 'pages::master.categories')->name('categories');
+        Route::livewire('/bahan', 'pages::master.items')->name('items');
+        Route::livewire('/pengguna', 'pages::master.users')->middleware('can:manage-users')->name('users');
+    });
 });
