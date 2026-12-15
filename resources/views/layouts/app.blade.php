@@ -23,16 +23,16 @@
     <a href="#isi" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">Lompat ke isi</a>
 
     <nav aria-label="Menu utama" class="flex flex-none items-stretch gap-1 bg-rail p-2 text-rail-text md:sticky md:top-0 md:h-dvh md:flex-col md:px-2 md:py-5 print:hidden">
-        <a href="{{ url('/') }}" class="flex items-center justify-center gap-2 px-2 py-2 text-white md:flex-col md:pb-6" aria-label="{{ config('app.name') }}">
+        <a href="{{ url('/') }}" class="flex items-center justify-center gap-2 px-1 py-2 text-white md:flex-col md:pb-6" aria-label="{{ config('app.name') }}">
             <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><circle cx="13" cy="13" r="7.5" stroke="currentColor" stroke-width="1.75"/><path d="M13 1v24M1 13h24" stroke="currentColor" stroke-width="1.75"/></svg>
-            <span class="text-[11px] font-extrabold uppercase tracking-[0.14em]">{{ config('app.name') }}</span>
+            <span class="hidden text-[11px] font-extrabold uppercase tracking-[0.14em] md:inline">{{ config('app.name') }}</span>
         </a>
 
         @foreach ($nav as [$label, $route, $icon, $ability])
             @if ($user->can($ability) && Route::has($route))
                 @php $aktif = request()->routeIs(explode('.', $route)[0].'*'); @endphp
                 <a href="{{ route($route) }}" @if ($aktif) aria-current="page" @endif
-                   class="relative flex min-h-14 min-w-14 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-semibold transition-colors md:flex-none {{ $aktif ? 'bg-white text-ink' : 'hover:bg-white/10 hover:text-white' }}">
+                   class="relative flex min-h-14 min-w-12 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-semibold transition-colors md:flex-none {{ $aktif ? 'bg-white text-ink' : 'hover:bg-white/10 hover:text-white' }}">
                     <x-icon :name="$icon" />
                     <span>{{ $label }}</span>
                     @if ($route === 'stok.index' && $stokPerhatian > 0)
@@ -47,7 +47,7 @@
             <div class="hidden px-1 text-center text-[11px] leading-tight md:block"><span class="block font-semibold text-white">{{ $user->name }}</span>{{ $user->role->label() }}</div>
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="flex min-h-12 min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-2 text-xs font-semibold hover:bg-white/10 hover:text-white">
+                <button type="submit" class="flex min-h-12 min-w-12 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs font-semibold hover:bg-white/10 hover:text-white">
                     <x-icon name="logout" /><span>Keluar</span>
                 </button>
             </form>
