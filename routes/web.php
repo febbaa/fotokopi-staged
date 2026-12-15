@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::livewire('/stok', 'pages::stok.index')->middleware('can:view-stock')->name('stok.index');
+    Route::livewire('/stok/opname', 'pages::stok.opname')->middleware('can:manage-stock')->name('stok.opname');
 
     Route::middleware('can:manage-master')->prefix('master')->name('master.')->group(function () {
         Route::redirect('/', '/master/layanan')->name('index');

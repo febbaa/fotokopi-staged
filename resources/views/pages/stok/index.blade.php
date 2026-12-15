@@ -60,7 +60,10 @@ new #[Layout('layouts::app')] #[Title('Stok')] class extends Component
 ?>
 
 <div class="space-y-6">
-    <h1 class="text-2xl font-bold tracking-tight">Stok</h1>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold tracking-tight">Stok</h1>
+        @can('manage-stock') <a href="{{ route('stok.opname') }}" class="btn">Stok opname</a> @endcan
+    </div>
 
     @if (session('ok'))
         <p class="card border-ok text-sm text-ok" role="status">{{ session('ok') }}</p>
