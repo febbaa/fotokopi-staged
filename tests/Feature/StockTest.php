@@ -6,6 +6,7 @@ use App\Actions\RecordStockIn;
 use App\Enums\Role;
 use App\Enums\StockMovementType;
 use App\Models\Item;
+use App\Models\Order;
 use App\Models\StockMovement;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -117,7 +118,12 @@ class StockTest extends TestCase
     public function test_seeded_stock_goes_through_ledger_and_is_idempotent(): void
     {
         $this->seed(DatabaseSeeder::class);
+        $orders = Order::count();
+        $movements = StockMovement::count();
         $this->seed(DatabaseSeeder::class);
+        $this->assertGreaterThan(0, $orders);
+        $this->assertSame($orders, Order::count());
+        $this->assertSame($movements, StockMovement::count());
 
         $this->assertGreaterThan(0, StockMovement::count());
         foreach (Item::all() as $item) {
