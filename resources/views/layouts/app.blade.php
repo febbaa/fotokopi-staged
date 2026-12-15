@@ -1,6 +1,10 @@
 @php
+    $stokPerhatian = auth()->user()->can('view-stock')
+        ? \App\Models\Item::where('aktif', true)->whereColumn('stok_saat_ini', '<=', 'stok_minimum')->count()
+        : 0;
     $nav = [
         ['Beranda', 'home', null, 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+        ['Stok', 'stok.index', 'view-stock', 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],
         ['Master Data', 'master.index', 'manage-master', 'M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'],
     ];
 @endphp
@@ -27,6 +31,9 @@
                        class="flex min-h-11 items-center gap-3 rounded-lg px-3.5 text-sm {{ request()->routeIs(explode('.', $route)[0].'*') ? 'bg-brand-soft font-semibold text-brand' : 'font-medium hover:bg-canvas' }}">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                         <span>{{ $label }}</span>
+                        @if ($route === 'stok.index' && $stokPerhatian > 0)
+                            <span class="ml-auto rounded-full bg-warn px-2 py-0.5 text-xs font-semibold text-white" title="Bahan menipis atau habis">{{ $stokPerhatian }} <span class="sr-only">bahan menipis atau habis</span></span>
+                        @endif
                     </a>
                 @endif
             @endif

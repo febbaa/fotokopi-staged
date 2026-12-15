@@ -17,6 +17,8 @@ Route::post('/keluar', function (Request $request) {
 Route::middleware('auth')->group(function () {
     Route::livewire('/', 'pages::beranda')->name('home');
 
+    Route::livewire('/stok', 'pages::stok.index')->middleware('can:view-stock')->name('stok.index');
+
     Route::middleware('can:manage-master')->prefix('master')->name('master.')->group(function () {
         Route::redirect('/', '/master/layanan')->name('index');
         Route::livewire('/layanan', 'pages::master.services')->name('services');
