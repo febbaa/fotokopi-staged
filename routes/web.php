@@ -18,6 +18,12 @@ Route::middleware('auth')->group(function () {
     // Tidak ada halaman beranda: pemilik dan admin ke dashboard, staff ke daftar order.
     Route::get('/', fn () => redirect()->route(auth()->user()->can('view-reports') ? 'dashboard' : 'orders.index'))->name('home');
 
+    Route::middleware('can:manage-orders')->prefix('order')->name('orders.')->group(function () {
+        Route::livewire('/', 'pages::orders.index')->name('index');
+        Route::livewire('/baru', 'pages::orders.create')->name('create');
+        Route::livewire('/{order}', 'pages::orders.show')->name('show');
+    });
+
     Route::livewire('/stok', 'pages::stok.index')->middleware('can:view-stock')->name('stok.index');
     Route::livewire('/stok/opname', 'pages::stok.opname')->middleware('can:manage-stock')->name('stok.opname');
 

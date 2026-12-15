@@ -88,7 +88,7 @@ new #[Layout('layouts::app')] #[Title('Detail order')] class extends Component
                 </tr></thead>
                 <tbody>
                 @foreach ($o->items as $i)
-                    <tr wire:key="it{{ $i->id }}" class="border-b border-line-soft">
+                    <tr wire:key="it{{ $i->id }}">
                         <td><div class="font-medium">{{ $i->nama_snapshot }}</div>
                             @if ($i->spesifikasi)<div class="text-xs text-muted">{{ $i->spesifikasi }}</div>@endif</td>
                         <td class="num">{{ number_format($i->qty, 0, ',', '.') }}</td>
@@ -98,10 +98,10 @@ new #[Layout('layouts::app')] #[Title('Detail order')] class extends Component
                 @endforeach
                 </tbody>
             </table>
-            <dl class="mt-4 ml-auto max-w-xs space-y-1 text-sm">
+            <dl class="ml-auto max-w-xs space-y-1.5 border-t border-line p-4">
                 <div class="flex justify-between"><dt>Subtotal</dt><dd><x-rupiah :value="$o->total + $o->diskon" /></dd></div>
                 <div class="flex justify-between"><dt>Diskon ({{ $o->diskon_persen }}%)</dt><dd>- <x-rupiah :value="$o->diskon" /></dd></div>
-                <div class="flex justify-between border-t border-line pt-1 text-base font-bold"><dt>Nilai order</dt><dd><x-rupiah :value="$o->total" /></dd></div>
+                <div class="flex justify-between border-t-2 border-ink pt-2 text-lg font-bold"><dt>Nilai order</dt><dd><x-rupiah :value="$o->total" /></dd></div>
             </dl>
         </section>
 
@@ -146,12 +146,12 @@ new #[Layout('layouts::app')] #[Title('Detail order')] class extends Component
                                 </div>
                                 <p class="text-xs text-muted">Stok bahan dikembalikan lewat mutasi balik. Order tidak bisa diaktifkan lagi; buat order baru bila perlu.</p>
                                 <div class="flex gap-2">
-                                    <button class="btn btn-primary">Ya, batalkan</button>
+                                    <button class="btn btn-danger">Ya, batalkan</button>
                                     <button type="button" wire:click="$set('showCancel', false)" class="btn">Tidak</button>
                                 </div>
                             </form>
                         @else
-                            <button wire:click="$set('showCancel', true)" class="btn">Batalkan order</button>
+                            <button wire:click="$set('showCancel', true)" class="btn btn-danger">Batalkan order</button>
                         @endif
                     </section>
                 @endif
