@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -25,6 +26,12 @@ class Order extends Model
             'total' => 'integer',
             'dibatalkan_pada' => 'datetime',
         ];
+    }
+
+    /** Order yang dihitung di dashboard dan laporan: semua kecuali Batal. */
+    public function scopeCounted(Builder $query): void
+    {
+        $query->where('status', '!=', OrderStatus::Batal);
     }
 
     public function items(): HasMany
