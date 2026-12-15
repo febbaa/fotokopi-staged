@@ -4,6 +4,7 @@
         : 0;
     $nav = [
         ['Beranda', 'home', null, 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
+        ['Order', 'orders.index', 'manage-orders', 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8'],
         ['Stok', 'stok.index', 'view-stock', 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],
         ['Master Data', 'master.index', 'manage-master', 'M4 5c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5'],
     ];

@@ -17,6 +17,12 @@ Route::post('/keluar', function (Request $request) {
 Route::middleware('auth')->group(function () {
     Route::livewire('/', 'pages::beranda')->name('home');
 
+    Route::middleware('can:manage-orders')->prefix('order')->name('orders.')->group(function () {
+        Route::livewire('/', 'pages::orders.index')->name('index');
+        Route::livewire('/baru', 'pages::orders.create')->name('create');
+        Route::livewire('/{order}', 'pages::orders.show')->name('show');
+    });
+
     Route::livewire('/stok', 'pages::stok.index')->middleware('can:view-stock')->name('stok.index');
 
     Route::middleware('can:manage-master')->prefix('master')->name('master.')->group(function () {
