@@ -62,6 +62,7 @@ new #[Layout('layouts::app')] #[Title('Bahan')] class extends Component
     // Stok awal/perubahan stok lewat Stok masuk & opname (ledger), bukan dari form ini.
     public function save(): void
     {
+        $this->authorize('manage-master');
         $data = $this->validate();
         $this->editingId ? Item::findOrFail($this->editingId)->update($data) : Item::create($data);
         $this->showForm = false;
@@ -69,6 +70,7 @@ new #[Layout('layouts::app')] #[Title('Bahan')] class extends Component
 
     public function toggle(int $id): void
     {
+        $this->authorize('manage-master');
         $i = Item::findOrFail($id);
         $i->update(['aktif' => ! $i->aktif]);
     }

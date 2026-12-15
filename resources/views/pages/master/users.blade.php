@@ -64,6 +64,7 @@ new #[Layout('layouts::app')] #[Title('Pengguna')] class extends Component
 
     public function save(): void
     {
+        $this->authorize('manage-users');
         $data = $this->validate();
         if (blank($data['password'])) {
             unset($data['password']);
@@ -86,6 +87,7 @@ new #[Layout('layouts::app')] #[Title('Pengguna')] class extends Component
 
     public function toggle(int $id): void
     {
+        $this->authorize('manage-users');
         $u = User::findOrFail($id);
         if ($u->is(auth()->user())) {
             return;

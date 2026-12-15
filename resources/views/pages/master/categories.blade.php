@@ -53,6 +53,7 @@ new #[Layout('layouts::app')] #[Title('Kategori')] class extends Component
 
     public function save(): void
     {
+        $this->authorize('manage-master');
         $data = $this->validate();
         $this->editingId ? Category::findOrFail($this->editingId)->update($data) : Category::create($data);
         $this->showForm = false;
@@ -60,6 +61,7 @@ new #[Layout('layouts::app')] #[Title('Kategori')] class extends Component
 
     public function toggle(int $id): void
     {
+        $this->authorize('manage-master');
         $c = Category::findOrFail($id);
         $c->update(['aktif' => ! $c->aktif]);
     }

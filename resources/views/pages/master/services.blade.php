@@ -101,6 +101,7 @@ new #[Layout('layouts::app')] #[Title('Layanan')] class extends Component
 
     public function save(): void
     {
+        $this->authorize('manage-master');
         $data = $this->validate();
         $mapping = collect($data['bahan'])->mapWithKeys(fn ($b) => [(int) $b['item_id'] => ['qty_per_unit' => (int) $b['qty_per_unit']]]);
         unset($data['bahan']);
@@ -115,6 +116,7 @@ new #[Layout('layouts::app')] #[Title('Layanan')] class extends Component
 
     public function toggle(int $id): void
     {
+        $this->authorize('manage-master');
         $s = Service::findOrFail($id);
         $s->update(['aktif' => ! $s->aktif]);
     }
