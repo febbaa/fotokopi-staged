@@ -10,7 +10,7 @@ Aplikasi dikerjakan dalam 7 tahap. Tiap tahap punya commit sendiri, diakhiri tag
 | 4. Order | Form order, potong stok dalam satu transaksi, tolak jika stok kurang, nomor `OR-YYYYMMDD-0001`, status maju, batal dengan alasan, daftar order, order contoh | `tahap-4` | Selesai |
 | 5. Opname | Stok opname dan mutasi selisih | `tahap-5` | Selesai |
 | 6. Dashboard dan laporan | Dashboard dan tiga laporan, label "Nilai order" | `tahap-6` | Selesai |
-| 7. Pengujian dan finalisasi | Test lintas fitur (matriks hak akses, konkurensi, query count), seeder final, README | `tahap-7` | Berikutnya |
+| 7. Pengujian dan finalisasi | Test lintas fitur (matriks hak akses, konkurensi, query count), seeder final, README | `tahap-7` | Selesai |
 
 ## Melihat satu tahap
 
