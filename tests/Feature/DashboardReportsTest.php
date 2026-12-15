@@ -84,10 +84,10 @@ class DashboardReportsTest extends TestCase
     public function test_menu_entries_follow_the_report_gate(): void
     {
         $this->as(Role::Owner);
-        $this->get('/')->assertSee('Dashboard')->assertSee('Laporan')->assertDontSee('Master Data');
+        $this->get('/dashboard')->assertSee('Dashboard')->assertSee('Laporan')->assertDontSee('Master Data')->assertDontSee('Beranda');
 
         $this->as(Role::Staff);
-        $this->get('/')->assertDontSee('>Dashboard<', false)->assertDontSee('>Laporan<', false);
+        $this->get('/order')->assertDontSee('>Dashboard<', false)->assertDontSee('>Laporan<', false);
     }
 
     public function test_dashboard_shows_kpis_without_cancelled_orders_and_stock_alert(): void

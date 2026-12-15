@@ -81,8 +81,19 @@ class AccessTest extends TestCase
         $this->assertFalse(Gate::forUser($user)->allows('manage-master'));
     }
 
-    public function test_home_shows_role_access(): void
+    public function test_home_redirects_by_role(): void
     {
-        $this->actingAs($this->user(Role::Owner))->get('/')->assertOk()->assertSee('Hak akses peran Owner');
+        $this->actingAs($this->user(Role::Owner))->get('/')->assertRedirect('/dashboard');
+        $this->actingAs($this->user(Role::Admin))->get('/')->assertRedirect('/dashboard');
+        $this->actingAs($this->user(Role::Staff))->get('/')->assertRedirect('/order');
+    }
+
+    public function test_login_lands_on_home_which_leads_to_the_right_page(): void
+    {
+        $staff = $this->user(Role::Staff);
+
+        Livewire::test('pages::login')->set('email', $staff->email)->set('password', 'password')
+            ->call('login')->assertRedirect('/');
+        $this->get('/')->assertRedirect('/order');
     }
 }

@@ -15,7 +15,8 @@ Route::post('/keluar', function (Request $request) {
 })->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::livewire('/', 'pages::beranda')->name('home');
+    // Tidak ada halaman beranda: pemilik dan admin ke dashboard, staff ke daftar order.
+    Route::get('/', fn () => redirect()->route(auth()->user()->can('view-reports') ? 'dashboard' : 'orders.index'))->name('home');
 
     Route::middleware('can:view-reports')->group(function () {
         Route::livewire('/dashboard', 'pages::dashboard')->name('dashboard');

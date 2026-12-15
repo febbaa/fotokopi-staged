@@ -12,7 +12,7 @@
         <div class="text-4xl font-bold text-brand">{{ $kode }}</div>
         <h1 class="text-lg font-bold">{{ $judul }}</h1>
         <p class="text-sm text-muted">{{ $pesan }}</p>
-        <a href="{{ url('/') }}" class="btn btn-primary">Kembali ke beranda</a>
+        <a href="{{ url('/') }}" class="btn btn-primary">Kembali ke halaman utama</a>
     </div>
 </body>
 </html>

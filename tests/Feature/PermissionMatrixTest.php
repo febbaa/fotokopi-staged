@@ -85,7 +85,6 @@ class PermissionMatrixTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => $role]));
 
         $pages = [
-            '/' => [Role::Owner, Role::Admin, Role::Staff],
             '/dashboard' => [Role::Owner, Role::Admin],
             '/laporan/penjualan' => [Role::Owner, Role::Admin],
             '/laporan/layanan' => [Role::Owner, Role::Admin],

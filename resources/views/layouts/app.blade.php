@@ -3,7 +3,6 @@
         ? \App\Models\Item::where('aktif', true)->whereColumn('stok_saat_ini', '<=', 'stok_minimum')->count()
         : 0;
     $nav = [
-        ['Beranda', 'home', null, 'M3 11l9-8 9 8v10h-6v-6H9v6H3z'],
         ['Dashboard', 'dashboard', 'view-reports', 'M4 20V10M10 20V4M16 20v-8M22 20H2'],
         ['Order', 'orders.index', 'manage-orders', 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8'],
         ['Stok', 'stok.index', 'view-stock', 'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'],
